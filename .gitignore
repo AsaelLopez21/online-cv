@@ -1,0 +1,7 @@
+data/cv.personal.js
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

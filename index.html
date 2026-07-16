@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plantilla CV</title>
+<meta name="description" content="Plantilla de currículum web personalizable.">
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --page-bg:#e7e9ec;
+    --paper:#ffffff;
+    --ink:#1a1a1a;
+    --ink-soft:#3b3b3b;
+    --rule:#1a1a1a;
+    --rule-light:#c9c9c9;
+    --link:#0b5fae;
+    --accent:#0f172a;
+    --sheet-width:8.5in;
+    --sheet-height:11in;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--page-bg);
+    color:var(--ink);
+    font-family:"Aptos", "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body{
+    min-height:100vh;
+    padding:28px 12px 60px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+
+  .sheet{
+    width:100%;
+    max-width:var(--sheet-width);
+    min-height:var(--sheet-height);
+    background:var(--paper);
+    padding:56px 64px 64px;
+    box-shadow:0 2px 6px rgba(0,0,0,.12), 0 12px 32px rgba(0,0,0,.10);
+  }
+
+  /* Header */
+  .name{
+    margin:0;
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:.2px;
+    color:var(--ink);
+    font-family:Georgia, "Times New Roman", serif;
+  }
+
+  .contact{
+    margin:4px 0 14px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  .contact-rule{
+    border:0;
+    border-top:1.4px solid var(--rule);
+    margin:0 0 14px;
+  }
+
+  .contact a{
+    color:var(--link);
+    text-decoration:none;
+  }
+  .contact a:hover, .contact a:focus{
+    text-decoration:underline;
+  }
+
+  .summary{
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--ink);
+    margin:0 0 22px;
+  }
+
+  /* Section titles */
+  h2{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    margin:0 0 8px;
+    padding-bottom:3px;
+    border-bottom:1.4px solid var(--rule);
+    font-family:Georgia, "Times New Roman", serif;
+  }
+
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    flex-wrap:wrap;
+    border-bottom:1.4px solid var(--rule);
+    margin-bottom:8px;
+    padding-bottom:3px;
+  }
+  .section-head h2{
+    border-bottom:none;
+    margin:0;
+    padding:0;
+  }
+  .gh-tag{
+    font-size:10px;
+    letter-spacing:.3px;
+    text-transform:none;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  .gh-status{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:4px 0 0;
+  }
+  .gh-status.is-error{
+    color:#8a1f11;
+  }
+  .gh-status a{
+    color:var(--link);
+  }
+
+  .repo-meta{
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+
+  .visually-hidden{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0, 0, 0, 0);
+    white-space:nowrap;
+    border:0;
+  }
+
+  .toolbar{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:10;
+  }
+
+  .download-btn,
+  .filter-select{
+    border:1px solid var(--rule-light);
+    background:#fff;
+    color:var(--accent);
+    font:inherit;
+    font-size:12.5px;
+    border-radius:999px;
+    padding:9px 14px;
+  }
+
+  .filter-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:11px;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  .download-btn{
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+  }
+
+  .filter-select{
+    min-width:170px;
+    border-radius:4px;
+    padding:5px 28px 5px 9px;
+    font-size:11.5px;
+    background-image:linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+    background-position:calc(100% - 14px) calc(50% - 1px), calc(100% - 9px) calc(50% - 1px);
+    background-size:5px 5px, 5px 5px;
+    background-repeat:no-repeat;
+    appearance:none;
+  }
+
+  .download-btn:hover,
+  .download-btn:focus-visible{
+    border-color:var(--link);
+  }
+
+  .projects-toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:0 0 10px;
+  }
+
+  .projects-count{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  .projects-scroll{
+    max-height:270px;
+    overflow-y:auto;
+    padding-right:10px;
+    scrollbar-width:thin;
+    scrollbar-color:#b8bdc7 transparent;
+  }
+
+  .projects-scroll::-webkit-scrollbar{
+    width:8px;
+  }
+
+  .projects-scroll::-webkit-scrollbar-thumb{
+    background:#b8bdc7;
+    border-radius:999px;
+  }
+
+  section{
+    margin-bottom:20px;
+  }
+  section:last-child{
+    margin-bottom:0;
+  }
+
+  /* Experience / education entries */
+  .entry{
+    margin-bottom:14px;
+  }
+  .entry:last-child{
+    margin-bottom:0;
+  }
+
+  .entry-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .entry-title{
+    font-size:13px;
+    font-weight:700;
+  }
+
+  .entry-place{
+    font-size:12px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  .entry-sub{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:1px;
+  }
+
+  .entry-role{
+    font-size:12.5px;
+    font-style:italic;
+    color:var(--ink);
+  }
+
+  .entry-dates{
+    font-size:12px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  ul.bullets{
+    margin:6px 0 0;
+    padding-left:18px;
+  }
+  ul.bullets li{
+    font-size:12.5px;
+    line-height:1.5;
+    margin-bottom:3px;
+  }
+  ul.bullets li:last-child{
+    margin-bottom:0;
+  }
+
+  /* Skills */
+  .skills-list{
+    margin:0;
+    padding-left:18px;
+  }
+  .skills-list li{
+    font-size:12.5px;
+    line-height:1.6;
+    margin-bottom:2px;
+  }
+  .skills-list li:last-child{
+    margin-bottom:0;
+  }
+  .skills-list strong{
+    font-weight:700;
+  }
+
+  /* Formación complementaria */
+  ul.plain{
+    margin:0;
+    padding-left:18px;
+  }
+  ul.plain li{
+    font-size:12.5px;
+    line-height:1.6;
+    margin-bottom:2px;
+  }
+  ul.plain li:last-child{
+    margin-bottom:0;
+  }
+
+  /* Responsive */
+  @media (max-width:700px){
+    body{padding:72px 0 0;}
+    .sheet{
+      max-width:none;
+      min-height:auto;
+      padding:32px 22px 40px;
+      box-shadow:none;
+    }
+    .toolbar{
+      top:12px;
+      right:12px;
+      left:12px;
+      display:flex;
+      justify-content:flex-end;
+    }
+    .projects-toolbar{
+      align-items:stretch;
+    }
+    .filter-select{
+      width:100%;
+      min-width:0;
+    }
+    .entry-row, .entry-sub{
+      flex-direction:column;
+      gap:2px;
+    }
+    .entry-place, .entry-dates{
+      white-space:normal;
+    }
+  }
+
+  @media print{
+    @page{
+      size:Letter;
+      margin:.45in;
+    }
+    body{background:var(--paper); padding:0;}
+    .sheet{
+      width:auto;
+      max-width:none;
+      min-height:auto;
+      box-shadow:none;
+      padding:0;
+    }
+    .toolbar,
+    .projects-toolbar{
+      display:none !important;
+    }
+    .projects-scroll{
+      max-height:none;
+      overflow:visible;
+      padding-right:0;
+    }
+    .entry.print-hide{
+      display:none !important;
+    }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--link);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar" aria-label="Acciones del currículum">
+  <button type="button" class="download-btn" id="download-cv" title="Se abrirá el diálogo de impresión: elige 'Guardar como PDF' como destino.">Descargar CV</button>
+</div>
+
+<main class="sheet" aria-label="Currículum personal" id="cv-root">
+
+  <h1 class="name" id="profile-name"></h1>
+  <p class="contact" id="profile-contact"></p>
+
+  <hr class="contact-rule">
+
+  <p class="summary" id="profile-summary"></p>
+
+  <section aria-labelledby="exp-h">
+    <div class="section-head">
+      <h2 id="exp-h">Experiencia profesional</h2>
+      <span class="gh-tag">Actualizado automáticamente desde GitHub</span>
+    </div>
+
+    <div id="gh-experiencia" aria-live="polite">
+      <p class="gh-status">Cargando proyectos desde GitHub…</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="edu-h">
+    <h2 id="edu-h">Educacion</h2>
+    <div id="education-list"></div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills adicionales</h2>
+    <ul class="skills-list" id="skills-list"></ul>
+  </section>
+
+  <section aria-labelledby="form-h">
+    <h2 id="form-h">Formacion complementaria</h2>
+    <ul class="plain" id="training-list"></ul>
+  </section>
+
+</main>
+
+<script src="./data/cv.template.js"></script>
+<script src="./data/cv.personal.js"></script>
+<script>
+(function () {
+  var cvData = window.CV_PERSONAL || window.CV_TEMPLATE || {
+    profile: {},
+    education: [],
+    skills: [],
+    additionalTraining: []
+  };
+  var profile = cvData && cvData.profile ? cvData.profile : null;
+  var GH_USER = profile && profile.githubUser ? profile.githubUser : '';
+  var CACHE_KEY = 'gh_repos_cache_' + (GH_USER || 'template') + '_v1';
+  var CACHE_TTL = 60 * 60 * 1000; // 1 hora
+
+  var titleTag = document.querySelector('title');
+  var descriptionTag = document.querySelector('meta[name="description"]');
+  var root = document.getElementById('cv-root');
+  var nameNode = document.getElementById('profile-name');
+  var contactNode = document.getElementById('profile-contact');
+  var summaryNode = document.getElementById('profile-summary');
+  var educationNode = document.getElementById('education-list');
+  var skillsNode = document.getElementById('skills-list');
+  var trainingNode = document.getElementById('training-list');
+  var container = document.getElementById('gh-experiencia');
+  var downloadButton = document.getElementById('download-cv');
+  var allRepos = [];
+  var selectedLanguage = 'all';
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function formatMonthYear(iso) {
+    var d = new Date(iso);
+    var label = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'numeric' }).format(d);
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
+  function renderProfile() {
+    if (!cvData || !profile) return;
+
+    if (cvData.page && cvData.page.title && titleTag) titleTag.textContent = cvData.page.title;
+    if (cvData.page && cvData.page.description && descriptionTag) descriptionTag.setAttribute('content', cvData.page.description);
+    if (root && profile.fullName) root.setAttribute('aria-label', 'Curriculum de ' + profile.fullName);
+
+    nameNode.textContent = profile.fullName || '';
+    contactNode.innerHTML = [
+      escapeHtml(profile.location || ''),
+      profile.githubUrl ? '<a href="' + escapeHtml(profile.githubUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(profile.githubUrl.replace(/^https?:\/\//, '')) + '</a>' : '',
+      escapeHtml(profile.phone || ''),
+      profile.email ? '<a href="mailto:' + escapeHtml(profile.email) + '">' + escapeHtml(profile.email) + '</a>' : ''
+    ].filter(Boolean).join(' · ');
+    summaryNode.textContent = profile.summary || '';
+  }
+
+  function renderEducation() {
+    var education = cvData.education || [];
+    educationNode.innerHTML = education.map(function (item) {
+      return '' +
+        '<div class="entry">' +
+          '<div class="entry-row">' +
+            '<span class="entry-title">' + escapeHtml(item.institution || '') + '</span>' +
+            '<span class="entry-place">' + escapeHtml(item.place || '') + '</span>' +
+          '</div>' +
+          '<div class="entry-sub">' +
+            '<span class="entry-role">' + escapeHtml(item.degree || '') + '</span>' +
+            '<span class="entry-dates">' + escapeHtml(item.dates || '') + '</span>' +
+          '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderSkills() {
+    var skills = cvData.skills || [];
+    skillsNode.innerHTML = skills.map(function (item) {
+      return '<li><strong>' + escapeHtml(item.label || '') + ':</strong> ' + escapeHtml(item.value || '') + '</li>';
+    }).join('');
+  }
+
+  function renderTraining() {
+    var training = cvData.additionalTraining || [];
+    trainingNode.innerHTML = training.map(function (item) {
+      return '<li>' + escapeHtml(item) + '</li>';
+    }).join('');
+  }
+
+  function readCache() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || (Date.now() - parsed.ts) > CACHE_TTL) return null;
+      return parsed.data;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(data) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+    } catch (e) { /* almacenamiento no disponible, se ignora */ }
+  }
+
+  function buildEntry(repo) {
+    var dateRange = formatMonthYear(repo.created_at) === formatMonthYear(repo.pushed_at)
+      ? formatMonthYear(repo.created_at)
+      : formatMonthYear(repo.created_at) + ' – ' + formatMonthYear(repo.pushed_at);
+
+    var meta = [];
+    if (repo.language) meta.push(escapeHtml(repo.language));
+    if (repo.stargazers_count > 0) meta.push('★ ' + repo.stargazers_count);
+    if (repo.fork) meta.push('fork');
+
+    var description = repo.description
+      ? escapeHtml(repo.description)
+      : 'Sin descripción todavía en GitHub.';
+
+    return '' +
+      '<div class="entry">' +
+        '<div class="entry-row">' +
+          '<span class="entry-title"><a href="' + repo.html_url + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(repo.name) + '</a></span>' +
+          '<span class="entry-place repo-meta">' + (meta.join(' · ') || '&nbsp;') + '</span>' +
+        '</div>' +
+        '<div class="entry-sub">' +
+          '<span class="entry-role">Repositorio público</span>' +
+          '<span class="entry-dates">' + dateRange + '</span>' +
+        '</div>' +
+        '<ul class="bullets"><li>' + description + '</li></ul>' +
+      '</div>';
+  }
+
+  function getLanguageLabel(repo) {
+    return repo.language || 'Sin lenguaje especificado';
+  }
+
+  function getBaseRepos(repos) {
+    return repos
+      .filter(function (r) { return !r.fork; })
+      .sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); });
+  }
+
+  function buildLanguageOptions(repos) {
+    var seen = Object.create(null);
+    var languages = [];
+
+    repos.forEach(function (repo) {
+      var language = getLanguageLabel(repo);
+      if (!seen[language]) {
+        seen[language] = true;
+        languages.push(language);
+      }
+    });
+
+    languages.sort(function (a, b) { return a.localeCompare(b, 'es'); });
+
+    return ['<option value="all">Todos los lenguajes</option>'].concat(
+      languages.map(function (language) {
+        var selected = selectedLanguage === language ? ' selected' : '';
+        return '<option value="' + escapeHtml(language) + '"' + selected + '>' + escapeHtml(language) + '</option>';
+      })
+    ).join('');
+  }
+
+  function getFilteredRepos(repos) {
+    var baseList = getBaseRepos(repos);
+    return {
+      baseList: baseList,
+      list: baseList.filter(function (repo) {
+      return selectedLanguage === 'all' || getLanguageLabel(repo) === selectedLanguage;
+      })
+    };
+  }
+
+  function buildToolbar(baseList, visibleCount) {
+    return '' +
+      '<div class="projects-toolbar">' +
+        '<span class="projects-count">' + visibleCount + ' de ' + baseList.length + ' proyectos visibles</span>' +
+        '<label class="filter-label" for="language-filter">' +
+          '<span>Lenguaje</span>' +
+          '<select class="filter-select" id="language-filter">' + buildLanguageOptions(baseList) + '</select>' +
+        '</label>' +
+      '</div>';
+  }
+
+  function render(repos) {
+    var filtered = getFilteredRepos(repos);
+    var baseList = filtered.baseList;
+    var list = filtered.list;
+
+    if (list.length === 0) {
+      container.innerHTML = '' +
+        buildToolbar(baseList, 0) +
+        '<p class="gh-status">No hay proyectos para el filtro actual. Visita el <a href="https://github.com/' + GH_USER + '" target="_blank" rel="noopener noreferrer">perfil de GitHub</a>.</p>';
+      bindFilter();
+      return;
+    }
+
+    container.innerHTML = '' +
+      buildToolbar(baseList, list.length) +
+      '<div class="projects-scroll">' + list.map(buildEntry).join('') + '</div>';
+
+    bindFilter();
+  }
+
+  function bindFilter() {
+    var filter = document.getElementById('language-filter');
+    if (!filter) return;
+
+    filter.addEventListener('change', function (event) {
+      selectedLanguage = event.target.value;
+      render(allRepos);
+    });
+  }
+
+  function markVisibleEntriesForPrint() {
+    var scrollBox = container.querySelector('.projects-scroll');
+    if (!scrollBox) return;
+
+    var scrollBoxRect = scrollBox.getBoundingClientRect();
+    var entries = scrollBox.querySelectorAll('.entry');
+
+    entries.forEach(function (entry) {
+      var entryRect = entry.getBoundingClientRect();
+      var isVisible = entryRect.bottom > scrollBoxRect.top && entryRect.top < scrollBoxRect.bottom;
+      entry.classList.toggle('print-hide', !isVisible);
+    });
+  }
+
+  function clearPrintMarks() {
+    var entries = container.querySelectorAll('.entry');
+    entries.forEach(function (entry) {
+      entry.classList.remove('print-hide');
+    });
+  }
+
+  function renderError() {
+    if (!GH_USER) {
+      container.innerHTML = '<p class="gh-status is-error">Configura tu usuario de GitHub en el archivo de datos para mostrar proyectos automaticamente.</p>';
+      return;
+    }
+
+    container.innerHTML = '<p class="gh-status is-error">No se pudieron cargar los proyectos desde GitHub en este momento. Puedes verlos directamente en <a href="https://github.com/' + GH_USER + '" target="_blank" rel="noopener noreferrer">github.com/' + GH_USER + '</a>.</p>';
+  }
+
+  function load() {
+    renderProfile();
+    renderEducation();
+    renderSkills();
+    renderTraining();
+
+    if (!GH_USER) {
+      renderError();
+      return;
+    }
+
+    var cached = readCache();
+    if (cached) {
+      allRepos = cached;
+      render(allRepos);
+      return;
+    }
+
+    fetch('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=pushed', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('GitHub API respondió ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error('Respuesta inesperada de GitHub');
+        writeCache(data);
+        allRepos = data;
+        render(allRepos);
+      })
+      .catch(renderError);
+  }
+
+  window.addEventListener('beforeprint', markVisibleEntriesForPrint);
+  window.addEventListener('afterprint', clearPrintMarks);
+
+  if (downloadButton) {
+    downloadButton.addEventListener('click', function () {
+      markVisibleEntriesForPrint();
+      window.print();
+    });
+  }
+
+  load();
+})();
+</script>
+
+</body>
+</html>
